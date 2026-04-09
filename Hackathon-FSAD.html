@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Complaint Management</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background:#eef2f7; }
+    header { background:#2c3e50; color:#fff; padding:15px; text-align:center; }
+    .container { padding:20px; max-width:1000px; margin:auto; }
+    .form, .list { background:#fff; padding:15px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1); margin-bottom:20px; }
+    input, select, textarea, button { width:100%; padding:10px; margin:8px 0; font-size:14px; }
+    button { background:#2c3e50; color:#fff; border:none; cursor:pointer; }
+    .complaint { border-bottom:1px solid #ddd; padding:10px 0; }
+    .status { font-weight:bold; }
+    .pending { color:orange; }
+    .resolved { color:green; }
+    .actions button { width:auto; margin-right:5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏨 Hostel Complaint Management System</h1>
+  </header>
+
+  <div class="container">
+    <div class="form">
+      <h2>Submit Complaint</h2>
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="text" id="room" placeholder="Room Number" required />
+      <select id="category">
+        <option value="Maintenance">Maintenance</option>
+        <option value="Cleanliness">Cleanliness</option>
+        <option value="Food">Food</option>
+        <option value="Other">Other</option>
+      </select>
+      <textarea id="description" placeholder="Describe your issue"></textarea>
+      <button onclick="addComplaint()">Submit</button>
+    </div>
+
+    <div class="list">
+      <h2>Complaints</h2>
+      <div id="complaintList"></div>
+    </div>
+  </div>
+
+  <script>
+    let complaints = [];
+
+    function addComplaint() {
+      const name = document.getElementById('name').value;
+      const room = document.getElementById('room').value;
+      const category = document.getElementById('category').value;
+      const description = document.getElementById('description').value;
+
+      if (!name || !room || !description) {
+        alert('Please fill all fields');
+        return;
+      }
+
+      const complaint = {
+        id: Date.now(),
+        name,
+        room,
+        category,
+        description,
+        status: 'Pending'
+      };
+
+      complaints.push(complaint);
+      displayComplaints();
+      clearForm();
+    }
+
+    function displayComplaints() {
+      const list = document.getElementById('complaintList');
+      list.innerHTML = '';
+
+      complaints.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'complaint';
+
+        div.innerHTML = `
+          <p><strong>${c.name}</strong> (Room ${c.room})</p>
+          <p>Category: ${c.category}</p>
+          <p>${c.description}</p>
+          <p class="status ${c.status.toLowerCase()}">Status: ${c.status}</p>
+          <div class="actions">
+            <button onclick="markResolved(${c.id})">Resolve</button>
+            <button onclick="deleteComplaint(${c.id})">Delete</button>
+          </div>
+        `;
+
+        list.appendChild(div);
+      });
+    }
+
+    function markResolved(id) {
+      complaints = complaints.map(c =>
+        c.id === id ? { ...c, status: 'Resolved' } : c
+      );
+      displayComplaints();
+    }
+
+    function deleteComplaint(id) {
+      complaints = complaints.filter(c => c.id !== id);
+      displayComplaints();
+    }
+
+    function clearForm() {
+      document.getElementById('name').value = '';
+      document.getElementById('room').value = '';
+      document.getElementById('description').value = '';
+    }
+  </script>
+</body>
+</html>

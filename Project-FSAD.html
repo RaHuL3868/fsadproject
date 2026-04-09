@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Explorer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f7fb;
+    }
+    header {
+      background: #3498db;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+    }
+    .search-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    input, select, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      background: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .destinations {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      height: 150px;
+      object-fit: cover;
+    }
+    .plan {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌍 Travel Exploration & Planner</h1>
+</header>
+
+<div class="container">
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search destination...">
+    <select id="type">
+      <option value="all">All</option>
+      <option value="beach">Beach</option>
+      <option value="mountain">Mountain</option>
+      <option value="city">City</option>
+    </select>
+    <button onclick="searchDestinations()">Search</button>
+  </div>
+
+  <div class="destinations" id="destinations"></div>
+
+  <div class="plan">
+    <h2>🧳 Your Travel Plan</h2>
+    <ul id="planList"></ul>
+  </div>
+</div>
+
+<script>
+  const data = [
+    {name: "Goa", type: "beach", img: "https://source.unsplash.com/400x300/?goa"},
+    {name: "Manali", type: "mountain", img: "https://source.unsplash.com/400x300/?manali"},
+    {name: "Delhi", type: "city", img: "https://source.unsplash.com/400x300/?delhi"},
+    {name: "Bali", type: "beach", img: "https://source.unsplash.com/400x300/?bali"},
+    {name: "Swiss Alps", type: "mountain", img: "https://source.unsplash.com/400x300/?alps"}
+  ];
+
+  function displayDestinations(list) {
+    const container = document.getElementById("destinations");
+    container.innerHTML = "";
+    list.forEach(dest => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${dest.img}" alt="${dest.name}">
+        <h3>${dest.name}</h3>
+        <p>Type: ${dest.type}</p>
+        <button onclick="addToPlan('${dest.name}')">Add to Plan</button>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function searchDestinations() {
+    const search = document.getElementById("search").value.toLowerCase();
+    const type = document.getElementById("type").value;
+
+    const filtered = data.filter(d =>
+      (d.name.toLowerCase().includes(search)) &&
+      (type === "all" || d.type === type)
+    );
+
+    displayDestinations(filtered);
+  }
+
+  function addToPlan(name) {
+    const list = document.getElementById("planList");
+    const item = document.createElement("li");
+    item.textContent = name;
+    list.appendChild(item);
+  }
+
+  displayDestinations(data);
+</script>
+
+</body>
+</html>
